@@ -1,0 +1,24 @@
+import cors from "@fastify/cors";
+import sensible from "@fastify/sensible";
+import Fastify from "fastify";
+
+import { env } from "./env.js";
+import { linksRoutes } from "./routes/links-routes.js";
+
+export async function buildApp() {
+  const app = Fastify({
+    logger: env.NODE_ENV !== "test"
+  });
+
+  await app.register(sensible);
+  await app.register(cors, {
+    origin: [env.FRONTEND_URL],
+    methods: ["GET", "POST", "DELETE", "OPTIONS"]
+  });
+
+  app.get("/health", async () => ({ status: "ok" }));
+
+  await app.register(linksRoutes);
+
+  return app;
+}

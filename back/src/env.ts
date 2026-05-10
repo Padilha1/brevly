@@ -1,0 +1,13 @@
+import "dotenv/config";
+
+import { z } from "zod";
+
+const envSchema = z.object({
+  DATABASE_URL: z.string().url().default("postgres://brevly:brevly@localhost:5432/brevly"),
+  PORT: z.coerce.number().int().positive().default(3333),
+  APP_BASE_URL: z.string().url().default("http://localhost:3333"),
+  FRONTEND_URL: z.string().url().default("http://localhost:5173"),
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development")
+});
+
+export const env = envSchema.parse(process.env);
