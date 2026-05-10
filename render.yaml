@@ -1,8 +1,8 @@
 services:
   - type: web
-    name: brevly-back
+    name: brevly-server
     runtime: docker
-    rootDir: back
+    rootDir: server
     plan: free
     autoDeploy: true
     envVars:
@@ -12,5 +12,17 @@ services:
         sync: false
       - key: APP_BASE_URL
         sync: false
-      - key: FRONTEND_URL
+      - key: FRONTEND_URLS
+        sync: false
+      - key: SHORT_URL_BASE
+        sync: false
+      - key: AWS_REGION
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_S3_REPORTS_BUCKET
+        sync: false
+      - key: AWS_CDN_PUBLIC_URL
         sync: false

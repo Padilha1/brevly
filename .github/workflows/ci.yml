@@ -47,9 +47,10 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter front build
+      - run: pnpm --filter web build
         env:
-          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+          VITE_FRONTEND_URL: ${{ secrets.VITE_FRONTEND_URL }}
+          VITE_BACKEND_URL: ${{ secrets.VITE_BACKEND_URL }}
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -57,5 +58,5 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ vars.AWS_REGION }}
 
-      - run: aws s3 sync front/dist s3://${{ secrets.AWS_S3_BUCKET }} --delete
+      - run: aws s3 sync web/dist s3://${{ secrets.AWS_S3_BUCKET }} --delete
       - run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"

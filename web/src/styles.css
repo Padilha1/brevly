@@ -1,0 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg bg-[#F9F9FB] p-6 shadow-sm;
+  }
+
+  .field {
+    @apply block space-y-2;
+  }
+
+  .field span {
+    @apply text-[10px] font-semibold uppercase text-[#74798B];
+  }
+
+  .field input {
+    @apply h-12 w-full rounded-md border border-[#D9DBE3] bg-white px-4 text-sm text-[#1F2025] outline-none transition placeholder:text-[#74798B] focus:border-[#2C46B1] focus:ring-2 focus:ring-[#C9D2FF];
+  }
+
+  .button-primary,
+  .button-secondary {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .button-primary {
+    @apply bg-[#2C46B1] text-white hover:bg-[#223A99];
+  }
+
+  .button-secondary {
+    @apply h-9 bg-[#E4E6EC] px-3 text-xs text-[#74798B] hover:bg-[#D9DBE3];
+  }
+
+  .icon-button {
+    @apply grid size-8 place-items-center rounded-md bg-[#E4E6EC] text-[#74798B] transition hover:bg-[#D9DBE3] hover:text-[#2C46B1] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
