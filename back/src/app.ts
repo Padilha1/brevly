@@ -12,7 +12,7 @@ export async function buildApp() {
 
   await app.register(sensible);
   await app.register(cors, {
-    origin: [env.FRONTEND_URL],
+    origin: env.ALLOWED_ORIGINS,
     methods: ["GET", "POST", "DELETE", "OPTIONS"]
   });
 
